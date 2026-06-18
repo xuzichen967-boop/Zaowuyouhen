@@ -206,7 +206,7 @@ export function Relief({ progress, interactive = true }) {
         vec3 warmShadow = vec3(0.18, 0.17, 0.15);
         vec3 color = stone * o * plasterValue;
         color += gradient * stone * 0.12;
-        color = color * 0.82 + warmShadow * 0.32;
+        color = color * 0.88 + warmShadow * 0.24 + vec3(0.12, 0.115, 0.105);
         gl_FragColor = vec4(color, 1.0);
       }
     `;
@@ -232,7 +232,7 @@ export function Relief({ progress, interactive = true }) {
           vec3 warmShadow = vec3(0.18, 0.17, 0.15);
           vec3 color = stone * 0.54504 * plasterValue;
           color += gradient * stone * 0.12;
-          color = color * 0.82 + warmShadow * 0.32;
+          color = color * 0.88 + warmShadow * 0.24 + vec3(0.12, 0.115, 0.105);
           gl_FragColor = vec4(color, 1.0);
         }
       `,
