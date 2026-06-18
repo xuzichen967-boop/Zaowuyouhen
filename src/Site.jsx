@@ -1,257 +1,155 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Relief } from "./App.jsx";
+import { useSoundscape } from "./useSoundscape.js";
 import "./site.css";
 
 const chapters = [
   {
-    slug: "patterns",
     number: "壹",
     label: "纹样",
     title: "纹以载道",
-    subtitle: "在重复、转折与留白中，读懂古人对天地秩序的想象。",
-    text: "古人把对天地、秩序与生命的理解，藏进一条曲线、一朵花和一次重复之中。",
+    text: "纹样不是装饰的附属，而是古人理解天地秩序、生命循环与礼制边界的视觉方法。",
+    source: "商周青铜云雷纹、明清缠枝莲与如意纹样",
+    shape: "回旋、连续、对称与反复构成可阅读的秩序。",
+    meaning: "把自然力量、生命绵延与吉祥愿望压缩进线条。",
+    digitalMethod: "将连续线势转译为流动浮雕路径，由触摸唤醒隐没的纹理。",
     terms: ["云雷", "缠枝", "莲花", "如意"],
-    image: "/assets/culture/patterns.webp",
-    detailImage: "/assets/culture/detail-patterns.png",
-    accent: "纹",
-    focus: "从符号到秩序",
-    specimens: [
-      ["云雷纹", "连续回旋的线条，像云气与雷声，也像无限延展的时间。"],
-      ["缠枝莲", "枝蔓不断转折，花叶相生，寓意生命绵延。"],
-      ["如意云头", "柔软的边界把祝愿、权威与装饰合为一体。"],
-    ],
-    layers: [
-      ["线", "先看轮廓的起伏，理解纹样如何组织视线。"],
-      ["序", "观察重复单元，寻找对称、错位与节奏。"],
-      ["意", "把图形放回器物、建筑与生活场景里阅读。"],
-    ],
+    position: "18% 35%",
+    image: "/assets/culture/home-patterns-v2.png",
   },
   {
-    slug: "vessels",
     number: "贰",
     label: "器物",
     title: "器以藏礼",
-    subtitle: "器物不只盛放日常，也保存时代的尺度、礼序与审美。",
-    text: "形制、材料与用途共同构成生活的礼序，器物也因此成为可以触摸的历史。",
+    text: "器物承载使用，也承载礼序。材料、比例与表面痕迹共同记录一件物如何进入日常与仪式。",
+    source: "商周青铜礼器、宋代瓷器、明清漆器与玉作",
+    shape: "腹、口、足、耳与釉裂形成稳定而含蓄的比例。",
+    meaning: "以可持、可盛、可陈设的形制组织人与物的关系。",
+    digitalMethod: "将器物层次转译为光影厚度，让平面图像呈现可触摸的体积。",
     terms: ["青铜", "陶瓷", "漆器", "玉作"],
-    image: "/assets/culture/vessels.webp",
-    detailImage: "/assets/culture/detail-vessels.png",
-    accent: "器",
-    focus: "从形制到日用",
-    specimens: [
-      ["青铜礼器", "厚重的体量和铭文，把权力、祭祀与家族记忆凝结在一起。"],
-      ["瓷器雅玩", "釉色、胎体与曲线建立轻盈的观看节奏。"],
-      ["漆器日用", "在层层髹饰中，让生活器具拥有温润的光泽。"],
-    ],
-    layers: [
-      ["形", "辨认口沿、腹部、足部的比例关系。"],
-      ["材", "切换材料视角，理解青铜、瓷、漆、玉的性格。"],
-      ["用", "从使用动作出发，看器物如何进入日常。"],
-    ],
+    position: "48% 42%",
+    image: "/assets/culture/home-vessels-v2.png",
   },
   {
-    slug: "architecture",
     number: "叁",
     label: "营造",
     title: "木以成境",
-    subtitle: "从一榫一卯到屋宇层叠，结构本身就是秩序的语言。",
-    text: "中国营造在结构中建立秩序，也在留白中安放人与自然。",
+    text: "营造不是单一建筑，而是构件、尺度、路径和观看秩序共同形成的空间经验。",
+    source: "榫卯、斗拱、瓦当、园林叠景与木构秩序",
+    shape: "构件层层承接，虚实相生，形成可停留的节奏。",
+    meaning: "在结构中安放秩序，在留白中安放人与自然。",
+    digitalMethod: "将构件叠合关系转译为滚动章节，让观看像穿行于层层空间。",
     terms: ["榫卯", "斗拱", "瓦当", "园林"],
-    image: "/assets/culture/architecture.webp",
-    detailImage: "/assets/culture/detail-architecture.png",
-    accent: "构",
-    focus: "从构件到空间",
-    specimens: [
-      ["榫卯结构", "以咬合替代钉接，让木材之间形成稳定而可拆解的关系。"],
-      ["斗拱层叠", "承托、出挑、转折，让力学结构成为可观看的节奏。"],
-      ["园林借景", "借山、借水、借天光，把有限空间引向无限想象。"],
-    ],
-    layers: [
-      ["基", "先读台基与柱网，确认建筑的骨架。"],
-      ["承", "观察梁架与斗拱，理解力量如何被分散。"],
-      ["境", "进入院落与园林，看结构如何转化为空间体验。"],
-    ],
+    position: "76% 58%",
+    image: "/assets/culture/home-architecture-v2.png",
   },
   {
-    slug: "craft",
     number: "肆",
     label: "技艺",
     title: "手以传心",
-    subtitle: "雕、刻、织、染，每一次重复都让经验变成可传递的记忆。",
-    text: "时间被手艺保留下来。材料的阻力、工具的痕迹和人的判断，共同塑造作品。",
+    text: "手工技艺保存的是动作的痕迹。雕、刻、织、染，每一次重复都让经验进入材料。",
+    source: "雕版、织造、髹漆、金工与传统表面处理",
+    shape: "刀痕、织纹、漆层与金属敲击留下细密时间感。",
+    meaning: "时间不只流逝，也被手保存、覆盖、打磨与传递。",
+    digitalMethod: "将手工痕迹转译为显影反馈，鼠标经过处像光掠过材料表面。",
     terms: ["雕版", "织造", "髹漆", "金工"],
-    image: "/assets/culture/craft.webp",
-    detailImage: "/assets/culture/detail-craft.png",
-    accent: "手",
-    focus: "从材料到传承",
-    specimens: [
-      ["雕版印痕", "刀锋在木面留下方向，拓印让一次刻痕被反复唤醒。"],
-      ["织造经纬", "经线与纬线交错，把图案、触感和耐用性编织在一起。"],
-      ["髹漆层叠", "以时间换光泽，一层一层建立深沉的表面。"],
-    ],
-    layers: [
-      ["观物", "理解材料的纹理、性情与边界。"],
-      ["制形", "用尺度、工具和手势建立基本形态。"],
-      ["传用", "在使用和流传中，让技艺成为活的记忆。"],
-    ],
+    position: "35% 78%",
+    image: "/assets/culture/home-craft-v2.png",
   },
 ];
 
-const archive = [
-  ["先秦", "云雷纹", "以连续回旋的线条象征自然力量与绵延秩序。"],
-  ["汉代", "四神纹", "青龙、白虎、朱雀、玄武构成古人的空间想象。"],
-  ["魏晋", "忍冬纹", "沿丝路传播，并在本土造物中不断变形。"],
-  ["唐代", "宝相花", "融合多种花草形态，呈现开放丰盛的时代气象。"],
-  ["宋代", "冰裂纹", "从烧造痕迹中发现自然、不规则与时间之美。"],
-  ["明代", "缠枝莲", "枝叶连续回转，寓意生生不息、绵延不断。"],
-  ["清代", "海水江崖", "山海、祥云与瑞兽共同构成宏大的秩序图景。"],
-  ["当代", "数字浮雕", "以实时运算重新感知传统造物中的形、光与触感。"],
+const translationSteps = [
+  ["01", "采样", "从传统纹样、器物、营造和技艺中提取线条、肌理、层次与时间痕迹。"],
+  ["02", "建模", "把连续纹样、浮雕高度和材料粗粝感转化为可被计算的视觉参数。"],
+  ["03", "唤醒", "通过鼠标触摸和滚动，让静态纹样产生实时浮现、流动与沉降。"],
 ];
 
-const archiveRecords = [
+const archive = [
   {
     era: "先秦",
     name: "云雷纹",
-    type: "纹样",
-    chapter: "纹样",
-    material: "青铜 / 陶器",
+    source: "常见于商周青铜礼器，以连续方折回旋构成器表秩序。",
+    shape: "方圆相生、线条盘绕，像云气与雷声被压进几何格局。",
+    meaning: "象征自然力量、祭祀秩序与早期礼制中的神圣边界。",
+    digitalMethod: "转译为低浮雕中的连续路径，触摸时让线势从暗处显现。",
     image: "/assets/culture/archive-yunlei.png",
-    text: "以连续回旋的线条象征自然力量与绵延秩序，是早期礼器与日用器上常见的精神图式。",
-    detail: "云雷纹的观看重点不在单个图形，而在循环、转折和扩散。它把对天象、雷声与秩序的感知压缩进线条，形成可被反复阅读的装饰系统。",
-    tags: ["回旋", "秩序", "青铜"],
   },
   {
     era: "汉代",
     name: "四神纹",
-    type: "神兽",
-    chapter: "纹样",
-    material: "画像砖 / 瓦当",
+    source: "来自汉代画像石、瓦当与墓室图像中的方位神兽系统。",
+    shape: "青龙、白虎、朱雀、玄武被组织为方向、守护与宇宙图式。",
+    meaning: "把天象、方位和生命想象转化为可观看的空间秩序。",
+    digitalMethod: "转译为环形的图像场，使神兽意象从具象变为方向性的浮雕运动。",
     image: "/assets/culture/archive-sishen.png",
-    text: "青龙、白虎、朱雀、玄武共同构成古人的方位观、宇宙观与守护想象。",
-    detail: "四神纹将空间方向与神话形象结合，让建筑、墓室与器物拥有超越装饰的象征结构。它适合在数字展中作为空间导航和方位叙事的入口。",
-    tags: ["方位", "神话", "守护"],
   },
   {
-    era: "魏晋",
+    era: "魏晋南北朝",
     name: "忍冬纹",
-    type: "纹样",
-    chapter: "纹样",
-    material: "石刻 / 金银器",
+    source: "随丝路装饰语言传播，在佛教造像、器物边饰中不断本土化。",
+    shape: "卷草舒展、叶片翻转，以连续蔓生形成柔韧的边界。",
+    meaning: "象征生命延展、流动传播和异域纹样进入本土造物的过程。",
+    digitalMethod: "转译为缓慢展开的曲线势能，让纹样像植物一样从表面生长。",
     image: "/assets/culture/archive-rendong.png",
-    text: "沿丝路传播，并在本土造物中不断变形，呈现文化交流后的植物化曲线。",
-    detail: "忍冬纹的价值在于流动性：它不是固定模板，而是在地域、材料与工匠手势中持续变体。它适合表现传统纹样的开放性。",
-    tags: ["丝路", "植物", "变体"],
   },
   {
     era: "唐代",
     name: "宝相花",
-    type: "纹样",
-    chapter: "纹样",
-    material: "织物 / 壁画",
+    source: "唐代织物、金银器、建筑装饰中常见的复合花卉纹样。",
+    shape: "花瓣层层外放，融合莲、牡丹等形态，具有稳定的中心感。",
+    meaning: "呈现盛唐开放、丰盈、兼收并蓄的审美气象。",
+    digitalMethod: "转译为层叠花瓣高度，光线经过时强调向外扩张的浮雕节奏。",
     image: "/assets/culture/archive-baoxianghua.png",
-    text: "融合多种花草形态，呈现开放丰盛的时代气象。",
-    detail: "宝相花不是对单一花卉的摹写，而是理想化的复合花形。层层花瓣与对称构图让它成为盛唐审美、宗教图像与装饰系统的交汇点。",
-    tags: ["盛唐", "花卉", "复合"],
   },
   {
     era: "宋代",
     name: "冰裂纹",
-    type: "器物",
-    chapter: "器物",
-    material: "瓷器",
+    source: "来自宋瓷及后世仿古陶瓷对釉面开片的审美化观看。",
+    shape: "细密裂线自然分叉，疏密不一，既偶然又有秩序。",
+    meaning: "把烧造中的不确定性转化为含蓄、克制的时间美感。",
+    digitalMethod: "转译为浅层裂隙纹理，使数字表面保留材料生成的偶然性。",
     image: "/assets/culture/archive-binglie.png",
-    text: "从烧造痕迹中发现自然、不规则与时间之美。",
-    detail: "冰裂纹把偶然的窑变转化为审美对象。裂纹既是工艺结果，也是观看者感知时间、温度和材料张力的入口。",
-    tags: ["瓷器", "窑变", "时间"],
   },
   {
     era: "明代",
     name: "缠枝莲",
-    type: "纹样",
-    chapter: "纹样",
-    material: "瓷器 / 木作",
+    source: "常见于明代瓷器、织物与建筑装饰中的连续花枝纹样。",
+    shape: "枝叶回环、莲花相接，形成无始无终的连续生长。",
+    meaning: "寓意生生不息、连绵不断，也体现装饰秩序中的生命力。",
+    digitalMethod: "转译为横向延展的浮雕带，让滚动阅读与枝叶生长同步。",
     image: "/assets/culture/archive-chanzhilian.png",
-    text: "枝叶连续回转，寓意生生不息、绵延不断。",
-    detail: "缠枝莲以藤蔓的连续关系组织画面，使单个花形变成整体节奏。它的价值在于“不断”：纹样在器物表面生长，也在日常使用中延续祝愿。",
-    tags: ["莲花", "连续", "吉祥"],
   },
   {
     era: "清代",
     name: "海水江崖",
-    type: "纹样",
-    chapter: "营造",
-    material: "织绣 / 服饰",
-    image: "/assets/culture/archive-haishuijiangya.png",
-    text: "山海、祥云与瑞兽共同构成宏大的秩序图景。",
-    detail: "海水江崖把宇宙边界、权力秩序与装饰节奏统一在同一图像中。它适合被数字化拆解为山、水、云、兽等多层关系。",
-    tags: ["山海", "服饰", "秩序"],
+    source: "多见于清代服饰、器物与宫廷装饰，承载山海祥云图式。",
+    shape: "波涛、山崖、云气层层上升，构成庄重的下缘秩序。",
+    meaning: "象征江山永固、天地秩序和仪式服饰中的宏大叙事。",
+    digitalMethod: "转译为起伏的底部地形，强化由下而上的视觉力量。",
+    image: "/assets/culture/archive-haishui.png",
   },
   {
     era: "当代",
     name: "数字浮雕",
-    type: "数字",
-    chapter: "技艺",
-    material: "WebGL / 实时交互",
+    source: "基于传统纹样、器物肌理和实时图形技术的原创数字转译。",
+    shape: "传统线条与计算网格叠合，形成可被触摸唤醒的高度场。",
+    meaning: "让传统从静态图案变成可感知、可参与、可再次发生的经验。",
+    digitalMethod: "以 WebGL 生成流动显影与浮雕起伏，回应观看者的动作。",
     image: "/assets/culture/archive-digital-relief.png",
-    text: "以实时运算重新感知传统造物中的形、光与触感。",
-    detail: "数字浮雕不是传统纹样的简单展示，而是把“触摸”转化为交互语言。观众移动鼠标时，图像从纸面浮起，传统也从观看对象变成可参与的经验。",
-    tags: ["实时", "交互", "触感"],
   },
 ];
 
-const layerImages = {
-  patterns: [
-    "/assets/culture/layer-patterns-line.png",
-    "/assets/culture/layer-patterns-order.png",
-    "/assets/culture/layer-patterns-meaning.png",
-  ],
-  vessels: [
-    "/assets/culture/layer-vessels-shape.png",
-    "/assets/culture/layer-vessels-material.png",
-    "/assets/culture/layer-vessels-use.png",
-  ],
-  architecture: [
-    "/assets/culture/layer-architecture-base.png",
-    "/assets/culture/layer-architecture-support.png",
-    "/assets/culture/layer-architecture-space.png",
-  ],
-  craft: [
-    "/assets/culture/layer-craft-observe.png",
-    "/assets/culture/layer-craft-shape.png",
-    "/assets/culture/layer-craft-transmit.png",
-  ],
-};
-
-const makerOptions = {
-  pattern: [
-    { name: "云雷", meaning: "秩序与回旋", image: "/assets/culture/archive-yunlei.png" },
-    { name: "缠枝莲", meaning: "生生不息", image: "/assets/culture/archive-chanzhilian.png" },
-    { name: "海水江崖", meaning: "山海边界", image: "/assets/culture/archive-haishuijiangya.png" },
-  ],
-  vessel: [
-    { name: "瓷瓶", meaning: "清润含蓄" },
-    { name: "礼器", meaning: "庄重有序" },
-    { name: "木匣", meaning: "收纳记忆" },
-  ],
-  material: [
-    { name: "瓷", meaning: "温润" },
-    { name: "漆", meaning: "深沉" },
-    { name: "铜", meaning: "厚重" },
-  ],
-  craft: [
-    { name: "雕刻", meaning: "以刀留痕" },
-    { name: "髹漆", meaning: "以层积光" },
-    { name: "织造", meaning: "以线成序" },
-  ],
-};
+const aboutSteps = [
+  ["取形", "从纹样、器物、营造和技艺中提取可见的形：线条走向、构件层次、表面肌理和时间裂痕。"],
+  ["取意", "把自然力量、礼序、生命延展、手工记忆等文化含义压缩为短促而清晰的策展语言。"],
+  ["转译", "用实时浮雕、光影显影和滚动节奏重组这些语言，让观看成为一次主动触摸。"],
+];
 
 function Mark() {
   return <span className="culture-mark" aria-hidden="true">痕</span>;
 }
 
 function routeFromPath() {
-  const match = location.pathname.match(/^\/chapters\/([^/]+)/);
-  if (match) return `chapter:${match[1]}`;
   if (location.pathname.startsWith("/archive")) return "archive";
   if (location.pathname.startsWith("/about")) return "about";
   return "home";
@@ -284,8 +182,7 @@ function Cursor() {
   return <span ref={cursor} className="culture-cursor" />;
 }
 
-function Header({ route, go }) {
-  const chapterSlug = route.startsWith("chapter:") ? route.split(":")[1] : "";
+function Header({ route, go, sound }) {
   return (
     <header className={`culture-header ${route === "home" ? "culture-header--blend" : "culture-header--solid"}`}>
       <button className="culture-brand" onClick={() => go("/")} aria-label="返回首页">
@@ -293,17 +190,17 @@ function Header({ route, go }) {
         <span><b>造物有痕</b><small>传统造物数字展</small></span>
       </button>
       <nav aria-label="主要导航">
-        {chapters.map((chapter) => (
-          <button
-            key={chapter.slug}
-            className={chapterSlug === chapter.slug ? "active" : ""}
-            onClick={() => go(`/chapters/${chapter.slug}/`)}
-          >
-            {chapter.label}
+        <button className={route === "archive" ? "active" : ""} onClick={() => go("/archive/")}>数字典藏</button>
+        <button className={route === "about" ? "active" : ""} onClick={() => go("/about/")}>关于展览</button>
+        <div className={`sound-control ${sound.enabled ? "is-on" : ""}`}>
+          <button className="sound-toggle" onClick={sound.toggle} aria-pressed={sound.enabled} aria-label={sound.enabled ? "关闭声音" : "开启声音"}>
+            <span>{sound.enabled ? "声音 ON" : "开启声音"}</span>
+            <i><b /><b /><b /></i>
           </button>
-        ))}
-        <button className={route === "archive" ? "active" : ""} onClick={() => go("/archive/")}>典藏</button>
-        <button className={route === "about" ? "active" : ""} onClick={() => go("/about/")}>关于</button>
+          <label className="sound-volume" aria-label="音量">
+            <input type="range" min="0" max="0.8" step="0.01" value={sound.volume} onChange={(event) => sound.setVolume(event.target.value)} />
+          </label>
+        </div>
       </nav>
     </header>
   );
@@ -325,7 +222,7 @@ function Hero({ scroll }) {
         <span>移动鼠标，触摸沉睡的纹理</span>
         <i />
       </div>
-      <div className="hero-manifesto" style={{ opacity: Math.max(0, Math.min(1, (progress - 0.35) * 3)) }}>
+      <div className="hero-manifesto" style={{ opacity: Math.max(0, Math.min(1, (progress - .35) * 3)) }}>
         <span>序</span>
         <p>传统并非静止的遗产。<br />它在每一次观看、触摸与创造中，重新发生。</p>
       </div>
@@ -333,79 +230,102 @@ function Hero({ scroll }) {
   );
 }
 
-function Chapter({ chapter, index, go }) {
+function MethodBand() {
   return (
-    <article className={`culture-chapter ${index % 2 ? "reverse" : ""}`}>
-      <button className="chapter-visual reveal-media" onClick={() => go(`/chapters/${chapter.slug}/`)}>
-        <img className="reveal-media-base" src={chapter.image} alt="" />
-        <img className="reveal-media-color" src={chapter.image} alt="" />
+    <section className="translation-band">
+      <div>
+        <span>数字转译方法</span>
+        <h2>不是把传统搬到屏幕上，<br />而是让它重新产生触感。</h2>
+      </div>
+      <ol>
+        {translationSteps.map(([number, title, text]) => (
+          <li key={title}>
+            <span>{number}</span>
+            <b>{title}</b>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Chapter({ chapter, index, active }) {
+  return (
+    <article className={`culture-chapter ${index % 2 ? "reverse" : ""} ${active ? "is-audible" : ""}`} data-chapter-index={index}>
+      <div className="chapter-visual" style={{ "--crop": chapter.position }}>
+        <img src={chapter.image} alt="" />
         <span>{chapter.number}</span>
-      </button>
+      </div>
       <div className="chapter-copy">
         <span className="eyebrow">第 {String(index + 1).padStart(2, "0")} 章 · {chapter.label}</span>
         <h2>{chapter.title}</h2>
         <p>{chapter.text}</p>
+        <dl>
+          <div><dt>来源</dt><dd>{chapter.source}</dd></div>
+          <div><dt>造型</dt><dd>{chapter.shape}</dd></div>
+          <div><dt>寓意</dt><dd>{chapter.meaning}</dd></div>
+          <div><dt>转译</dt><dd>{chapter.digitalMethod}</dd></div>
+        </dl>
         <ul>{chapter.terms.map((term) => <li key={term}>{term}</li>)}</ul>
-        <button className="chapter-open" onClick={() => go(`/chapters/${chapter.slug}/`)}>
-          进入{chapter.label}章节 <span>→</span>
-        </button>
       </div>
     </article>
   );
 }
 
-function useRevealMedia() {
-  useEffect(() => {
-    const media = [...document.querySelectorAll(".reveal-media")];
-    const updateReveal = (event) => {
-      media.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-        const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
-        const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
-        const distance = Math.hypot(dx, dy);
-        const strength = Math.max(0, 1 - distance / 260);
-        element.style.setProperty("--reveal-x", `${x}px`);
-        element.style.setProperty("--reveal-y", `${y}px`);
-        element.style.setProperty("--reveal-strength", strength.toFixed(3));
-      });
-    };
-    addEventListener("pointermove", updateReveal, { passive: true });
-    return () => removeEventListener("pointermove", updateReveal);
-  }, []);
-}
-
-function Home({ go }) {
+function Home({ go, sound, activeChapter, onChapterChange }) {
   const [scroll, setScroll] = useState(0);
-  useRevealMedia();
   useEffect(() => {
     const update = () => setScroll(scrollY);
     addEventListener("scroll", update, { passive: true });
     update();
     return () => removeEventListener("scroll", update);
   }, []);
+  useEffect(() => {
+    const sections = [...document.querySelectorAll(".culture-chapter")];
+    const resetPrelude = () => {
+      const chapterList = document.querySelector(".chapter-list");
+      if (chapterList && scrollY < chapterList.offsetTop - innerHeight * 0.45) onChapterChange(-1);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) onChapterChange(Number(visible.target.dataset.chapterIndex));
+    }, { rootMargin: "-22% 0px -22%", threshold: [0.2, 0.42, 0.65] });
+    sections.forEach((section) => observer.observe(section));
+    addEventListener("scroll", resetPrelude, { passive: true });
+    return () => {
+      observer.disconnect();
+      removeEventListener("scroll", resetPrelude);
+    };
+  }, [onChapterChange]);
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const reliefProgress = (scroll / maxScroll) * 56;
+  const reliefProgress = (scroll / maxScroll) * 10;
 
   return (
-    <main>
-      <div className={`global-relief ${scroll > innerHeight * 1.7 ? "global-relief--overlay" : ""}`}>
+    <main className={`home-page ${sound.enabled ? "sound-enabled" : ""}`}>
+      <div className={`global-relief ${scroll > innerHeight * 1.7 ? "global-relief--overlay" : ""} ${sound.enabled ? "is-listening" : ""}`}>
         <Relief progress={reliefProgress} />
       </div>
       <Hero scroll={scroll} />
+      <aside className={`soundscape-status ${sound.enabled ? "is-visible" : ""}`} aria-live="polite">
+        <span>{sound.voice ? `正在聆听 · ${sound.voice.name}` : "环境声场"}</span>
+        <small>{sound.voice?.color || "移动鼠标，唤醒浮雕声纹"}</small>
+        <i><b /><b /><b /><b /><b /></i>
+      </aside>
       <section className="culture-intro">
         <span>形 · 意 · 工 · 时</span>
         <h2>一部造物史，<br />也是中国人理解世界的方式。</h2>
         <p>我们从纹样、器物、营造与技艺出发，以当代数字语言重新观看那些被双手、材料与时间共同塑造的文化痕迹。</p>
       </section>
+      <MethodBand />
       <section className="chapter-list">
-        {chapters.map((chapter, index) => <Chapter chapter={chapter} index={index} key={chapter.slug} go={go} />)}
+        {chapters.map((chapter, index) => <Chapter chapter={chapter} index={index} active={activeChapter === index} key={chapter.title} />)}
       </section>
       <section className="craft-process">
-        <div className="process-image reveal-media">
-          <img className="reveal-media-base" src="/assets/culture/process.webp" alt="" />
-          <img className="reveal-media-color" src="/assets/culture/process.webp" alt="" />
+        <div className="process-image">
+          <img src="/assets/culture/home-process-v2.png" alt="" />
         </div>
         <div>
           <span>工艺路径</span>
@@ -419,295 +339,44 @@ function Home({ go }) {
         </ol>
       </section>
       <section className="culture-ending">
-        <span>数字典藏 · 八则</span>
+        <span>数字典藏 · 〇八则</span>
         <h2>在传统留下的痕迹里，<br />看见仍在发生的创造。</h2>
-        <button onClick={() => go("/archive/")}>进入数字典藏 <span>→</span></button>
+        <button onClick={() => go("/archive/")}>进入数字典藏 <span>↗</span></button>
       </section>
     </main>
-  );
-}
-
-function ChapterDetail({ chapter, go }) {
-  const [activeSpecimen, setActiveSpecimen] = useState(0);
-  const [activeLayer, setActiveLayer] = useState(0);
-  const [scroll, setScroll] = useState(0);
-  const index = chapters.findIndex((item) => item.slug === chapter.slug);
-  const prev = chapters[(index + chapters.length - 1) % chapters.length];
-  const next = chapters[(index + 1) % chapters.length];
-  useRevealMedia();
-  useEffect(() => {
-    const update = () => setScroll(scrollY);
-    addEventListener("scroll", update, { passive: true });
-    update();
-    return () => removeEventListener("scroll", update);
-  }, [chapter.slug]);
-  useEffect(() => {
-    setActiveLayer(0);
-    setActiveSpecimen(0);
-  }, [chapter.slug]);
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const virtualHomeScroll = Math.max(maxScroll, innerHeight * 8.5);
-  const reliefProgress = (scroll / virtualHomeScroll) * 56;
-  const activeLayerImage = layerImages[chapter.slug]?.[activeLayer] || chapter.detailImage;
-
-  return (
-    <main className="chapter-detail">
-      <div className="detail-relief-bg global-relief">
-        <Relief progress={reliefProgress} interactive />
-      </div>
-      <section className="detail-hero">
-        <div className="detail-hero-copy">
-          <span>第 {String(index + 1).padStart(2, "0")} 章 · {chapter.label}</span>
-          <h1>{chapter.title}</h1>
-          <p>{chapter.subtitle}</p>
-          <button onClick={() => document.querySelector(".detail-lab")?.scrollIntoView({ behavior: "smooth" })}>
-            开始研读 <span>↓</span>
-          </button>
-        </div>
-        <div className="detail-plate reveal-media">
-          <img className="reveal-media-base" src={chapter.detailImage} alt="" />
-          <img className="reveal-media-color" src={chapter.detailImage} alt="" />
-          <strong>{chapter.accent}</strong>
-        </div>
-      </section>
-
-      <nav className="detail-switcher" aria-label="章节切换">
-        {chapters.map((item) => (
-          <button key={item.slug} className={item.slug === chapter.slug ? "active" : ""} onClick={() => go(`/chapters/${item.slug}/`)}>
-            <span>{item.number}</span>{item.label}
-          </button>
-        ))}
-      </nav>
-
-      <section className="detail-lab">
-        <div className="detail-heading">
-          <span>{chapter.focus}</span>
-          <h2>像策展人一样拆解这一章。</h2>
-          <p>点击标本卡和观察层级，页面会同步切换说明、索引与显影强度，模拟一张可被翻阅的数字展签。</p>
-        </div>
-        <div className="specimen-grid">
-          {chapter.specimens.map(([name, description], specimenIndex) => (
-            <button
-              key={name}
-              className={activeSpecimen === specimenIndex ? "active" : ""}
-              onClick={() => setActiveSpecimen(specimenIndex)}
-            >
-              <span>{String(specimenIndex + 1).padStart(2, "0")}</span>
-              <h3>{name}</h3>
-              <p>{description}</p>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="detail-inspector">
-        <div className="inspector-image reveal-media" style={{ "--reveal-strength": activeSpecimen ? 0.75 : 0.45 }}>
-          <img className="reveal-media-base" src={activeLayerImage} alt="" />
-          <img className="reveal-media-color" src={activeLayerImage} alt="" />
-        </div>
-        <div className="inspector-panel">
-          <span>观察层级</span>
-          <h2>{chapter.layers[activeLayer][0]}</h2>
-          <p>{chapter.layers[activeLayer][1]}</p>
-          <div className="layer-controls">
-            {chapter.layers.map(([name], layerIndex) => (
-              <button
-                key={name}
-                className={activeLayer === layerIndex ? "active" : ""}
-                onClick={() => setActiveLayer(layerIndex)}
-              >
-                {String(layerIndex + 1).padStart(2, "0")} · {name}
-              </button>
-            ))}
-          </div>
-          <div className="term-row">
-            {chapter.terms.map((term) => <span key={term}>{term}</span>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="detail-notes">
-        <article>
-          <span>展签</span>
-          <h2>{chapter.specimens[activeSpecimen][0]}</h2>
-          <p>{chapter.specimens[activeSpecimen][1]}</p>
-        </article>
-        <article>
-          <span>互动提示</span>
-          <h2>触摸显影</h2>
-          <p>移动鼠标靠近图像，灰度底图会被彩色纹理唤醒，回应首页“触摸痕迹”的核心体验。</p>
-        </article>
-      </section>
-
-      <section className="detail-next">
-        <button onClick={() => go(`/chapters/${prev.slug}/`)}><span>上一章</span>{prev.label}</button>
-        <button onClick={() => go(`/chapters/${next.slug}/`)}><span>下一章</span>{next.label}</button>
-      </section>
-      <section className="detail-archive-link">
-        <span>档案呼应</span>
-        <h2>把这一章放回时间线中阅读。</h2>
-        <button onClick={() => go(`/archive/?chapter=${encodeURIComponent(chapter.label)}`)}>
-          查看{chapter.label}相关典藏 <span>→</span>
-        </button>
-      </section>
-    </main>
-  );
-}
-
-function DigitalMaker() {
-  const [selection, setSelection] = useState({
-    pattern: makerOptions.pattern[0],
-    vessel: makerOptions.vessel[0],
-    material: makerOptions.material[0],
-    craft: makerOptions.craft[0],
-  });
-  const title = `${selection.pattern.name}${selection.material.name}${selection.vessel.name}`;
-  const code = [selection.pattern.name, selection.vessel.name, selection.material.name, selection.craft.name]
-    .map((item) => item.slice(0, 1))
-    .join("");
-  const description = `以“${selection.pattern.meaning}”为纹样意象，借“${selection.vessel.meaning}”的器型气质，结合${selection.material.name}的${selection.material.meaning}与${selection.craft.name}工艺，生成一件可被阅读的数字造物。`;
-  const update = (group, option) => setSelection((current) => ({ ...current, [group]: option }));
-
-  return (
-    <section className="maker-panel">
-      <div className="maker-copy">
-        <span>参与式创作</span>
-        <h2>数字造物生成器</h2>
-        <p>选择纹样、器型、材料与技艺，系统会即时生成一张属于你的数字展签。它把前面四章的知识重新组合成一次可参与的创作。</p>
-      </div>
-      <div className="maker-controls">
-        {[
-          ["pattern", "纹样"],
-          ["vessel", "器型"],
-          ["material", "材料"],
-          ["craft", "技艺"],
-        ].map(([group, label]) => (
-          <div className="maker-group" key={group}>
-            <span>{label}</span>
-            <div>
-              {makerOptions[group].map((option) => (
-                <button
-                  className={selection[group].name === option.name ? "active" : ""}
-                  onClick={() => update(group, option)}
-                  key={option.name}
-                >
-                  {option.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <article className="maker-result">
-        <div className="maker-result-image reveal-media">
-          <img className="reveal-media-base" src={selection.pattern.image} alt="" />
-          <img className="reveal-media-color" src={selection.pattern.image} alt="" />
-        </div>
-        <span>生成编号 · ZW-{code}</span>
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <div>
-          <small>{selection.pattern.name}</small>
-          <small>{selection.vessel.name}</small>
-          <small>{selection.material.name}</small>
-          <small>{selection.craft.name}</small>
-        </div>
-      </article>
-    </section>
   );
 }
 
 function Archive() {
-  const initialChapter = new URLSearchParams(location.search).get("chapter") || "全部";
-  const [query, setQuery] = useState("");
-  const [activeChapter, setActiveChapter] = useState(initialChapter);
-  const [activeEra, setActiveEra] = useState("全部");
-  const archiveChapters = ["全部", ...new Set(archiveRecords.map((item) => item.chapter))];
-  const eras = ["全部", ...archiveRecords.map((item) => item.era)];
-  const filteredRecords = archiveRecords.filter((item) => {
-    const haystack = [item.era, item.name, item.type, item.chapter, item.material, item.text, item.detail, ...item.tags].join(" ");
-    const matchesQuery = haystack.toLowerCase().includes(query.trim().toLowerCase());
-    const matchesChapter = activeChapter === "全部" || item.chapter === activeChapter;
-    const matchesEra = activeEra === "全部" || item.era === activeEra;
-    return matchesQuery && matchesChapter && matchesEra;
-  });
-  const [selectedName, setSelectedName] = useState(archiveRecords[0].name);
-  const selected = filteredRecords.find((item) => item.name === selectedName) || filteredRecords[0] || archiveRecords[0];
-
-  useEffect(() => {
-    if (!filteredRecords.some((item) => item.name === selectedName)) {
-      setSelectedName(filteredRecords[0]?.name || archiveRecords[0].name);
-    }
-  }, [activeChapter, activeEra, query]);
-
   return (
     <main className="archive-page">
-      <header>
-        <span>数字典藏 · 可检索档案</span>
-        <h1>纹样有源，<br />造物有序。</h1>
-        <p>以时间为线索，阅读传统纹样在材料、器物与生活中的流变。点击任一档案，可查看文化释义、材料线索与数字化再现方式。</p>
-      </header>
-      <section className="archive-console" aria-label="数字典藏检索">
-        <div className="archive-search">
-          <span>检索</span>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索纹样、材料、时代或关键词"
-            aria-label="搜索数字典藏"
-          />
-        </div>
-        <div className="archive-filter">
-          <span>关联章节</span>
-          <div>{archiveChapters.map((chapter) => <button className={activeChapter === chapter ? "active" : ""} onClick={() => setActiveChapter(chapter)} key={chapter}>{chapter}</button>)}</div>
-        </div>
-        <div className="archive-filter archive-filter--era">
-          <span>年代时间轴</span>
-          <div>{eras.map((era) => {
-            const eraRecord = archiveRecords.find((item) => item.era === era);
-            return (
-              <button className={activeEra === era ? "active" : ""} onClick={() => setActiveEra(era)} key={era}>
-                <b>{era}</b>{eraRecord && <small>{eraRecord.chapter}</small>}
-              </button>
-            );
-          })}</div>
+      <section className="archive-hero">
+        <img src="/assets/culture/hero-archive.png" alt="" />
+        <div>
+          <span>数字典藏 · 〇八则</span>
+          <h1>纹样有源，<br />造物有序。</h1>
+          <p>从先秦云雷到当代数字浮雕，八个条目串联传统造物的形、意、材料与转译方式。</p>
         </div>
       </section>
-      <DigitalMaker />
-      <section className="archive-workbench">
-        <div className="archive-grid">
-          {filteredRecords.map((item, index) => (
-            <button
-              className={`archive-card ${selected.name === item.name ? "active" : ""}`}
-              key={item.name}
-              onClick={() => setSelectedName(item.name)}
-            >
-              <div className="archive-thumb reveal-media">
-                <img className="reveal-media-base" src={item.image} alt="" />
-                <img className="reveal-media-color" src={item.image} alt="" />
-              </div>
-              <span>{String(index + 1).padStart(2, "0")} · {item.era} · {item.chapter}</span>
+      <section className="archive-gallery" aria-label="数字典藏条目">
+        {archive.map((item, index) => (
+          <article className="archive-card" key={item.name}>
+            <div className="archive-card-media">
+              <img src={item.image} alt="" />
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <div className="archive-card-copy">
+              <small>{item.era}</small>
               <h2>{item.name}</h2>
-              <p>{item.text}</p>
-            </button>
-          ))}
-          {!filteredRecords.length && <p className="archive-empty">没有找到匹配的典藏项，试试清空搜索或切换筛选。</p>}
-        </div>
-        <aside className="archive-drawer">
-          <div className="archive-drawer-image reveal-media">
-            <img className="reveal-media-base" src={selected.image} alt="" />
-            <img className="reveal-media-color" src={selected.image} alt="" />
-          </div>
-          <span>{selected.era} · {selected.type}</span>
-          <h2>{selected.name}</h2>
-          <p>{selected.detail}</p>
-          <dl>
-            <div><dt>材料线索</dt><dd>{selected.material}</dd></div>
-            <div><dt>关联章节</dt><dd>{selected.chapter}</dd></div>
-            <div><dt>数字策略</dt><dd>显影、筛选、档案展开、时间轴阅读</dd></div>
-          </dl>
-          <div className="archive-tags">{selected.tags.map((tag) => <small key={tag}>{tag}</small>)}</div>
-        </aside>
+              <dl>
+                <div><dt>来源</dt><dd>{item.source}</dd></div>
+                <div><dt>造型</dt><dd>{item.shape}</dd></div>
+                <div><dt>寓意</dt><dd>{item.meaning}</dd></div>
+                <div><dt>数字转译</dt><dd>{item.digitalMethod}</dd></div>
+              </dl>
+            </div>
+          </article>
+        ))}
       </section>
     </main>
   );
@@ -716,39 +385,47 @@ function Archive() {
 function About() {
   return (
     <main className="about-culture">
-      <div className="about-seal"><Mark /></div>
-      <img className="about-culture-image" src="/assets/culture/about.webp" alt="" />
-      <section>
-        <span>关于展览</span>
-        <h1>让传统从被观看的对象，<br />变成可以被感知的经验。</h1>
+      <section className="about-hero">
+        <img src="/assets/culture/home-about-v2.png" alt="" />
+        <div>
+          <span>关于展览</span>
+          <h1>让传统从被观看的对象，<br />变成可以被感知的经验。</h1>
+        </div>
       </section>
-      <section className="about-columns">
-        <p>“造物有痕”是一场关于中国传统造物的数字叙事实验。我们不复刻某一件具体文物，而是从纹样、器物、建筑与手工技艺中提取共同的文化线索。</p>
+      <section className="about-statement">
+        <p>“造物有痕”是一场关于中国传统造物的数字叙事实验。它不复刻某一件具体文物，而是从纹样、器物、建筑与手工技艺中提取共同的文化线索。</p>
         <p>首页的实时浮雕回应“触摸”这一最原始的认知方式。鼠标经过之处，形体从平面中浮现，观看者也由旁观者成为唤醒纹理的人。</p>
       </section>
-      <footer>
-        <span>策展关键词</span>
-        <p>传统 / 造物 / 手工 / 秩序 / 数字感知</p>
-      </footer>
+      <section className="about-method">
+        {aboutSteps.map(([title, text], index) => (
+          <article key={title}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </article>
+        ))}
+      </section>
+      <section className="about-boundary">
+        <span>创作边界</span>
+        <p>本作品中的图像素材为原创数字视觉，用于说明传统造物语言的再设计方法；它们不是文物照片，也不作为具体馆藏复原。作品重点在于把传统形态转化为可交互、可感知的当代数字体验。</p>
+      </section>
     </main>
   );
 }
 
 export function Site() {
   const [route, go] = useRoute();
+  const [activeChapter, setActiveChapter] = useState(-1);
+  const sound = useSoundscape({ activeChapter, active: route === "home" });
   const page = useMemo(() => {
     if (route === "archive") return <Archive />;
     if (route === "about") return <About />;
-    if (route.startsWith("chapter:")) {
-      const chapter = chapters.find((item) => item.slug === route.split(":")[1]);
-      return chapter ? <ChapterDetail chapter={chapter} go={go} /> : <Home go={go} />;
-    }
-    return <Home go={go} />;
-  }, [route]);
+    return <Home go={go} sound={sound} activeChapter={activeChapter} onChapterChange={setActiveChapter} />;
+  }, [route, activeChapter, sound.enabled, sound.voice]);
 
   return (
-    <div className={`culture-site route-${route.replace(":", "-")}`}>
-      <Header route={route} go={go} />
+    <div className={`culture-site route-${route}`}>
+      <Header route={route} go={go} sound={sound} />
       {page}
       <Cursor />
     </div>

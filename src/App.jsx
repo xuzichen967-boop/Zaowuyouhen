@@ -1,49 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-
-const projects = [
-  ["Louis Vuitton VIA", "Web Experience", "Explore the Maison's Web3 vision through its first digital trunk.", "/media/project-1.jpg"],
-  ["David Whyte Experience", "Web Experience", "Step into poetry through a journey capturing life's profound moments.", "/media/project-2.jpg"],
-  ["Cartier Above the Clouds", "E-Shop", "Redefining elegance with an immersive end-of-year campaign.", "/media/project-3.jpg"],
-  ["Chartogne Taillet", "Web Experience", "A tactile story through the heritage and vineyards of Champagne.", "/media/project-4.jpg"],
-  ["Cartier in Time", "Web Experience", "A timeless digital journey shaped around precision and memory.", "/media/project-5.jpg"],
-  ["Aten7 Archives", "Web Experience", "An atmospheric archive uncovering the rise of an artificial intelligence.", "/media/project-2.jpg"],
-  ["Dioriviera", "Web Experience", "An exquisite 3D journey where visionary designs come to life.", "/media/project-7.jpg"],
-  ["Longines Spirit", "Web Experience", "Aviation pioneers, precision and innovation in motion.", "/media/project-8.jpg"],
-];
-
-function Mark({ light = false }) {
-  return <span className={`mark ${light ? "mark--light" : ""}`} aria-hidden="true">IG</span>;
-}
-
-function FixedUi({ page, setPage, sound, setSound }) {
-  if (page === "projects") return null;
-  return (
-    <>
-      <button className="nav-about" onClick={() => setPage(page === "studio" ? "home" : "studio")}>
-        {page === "studio" ? "Close" : "About"} <Mark light={page === "studio"} />
-      </button>
-      {page === "home" && (
-        <button className="projects-link" onClick={() => setPage("projects")}>
-          See all projects <span>↗</span>
-        </button>
-      )}
-      <button className={`sound ${page === "studio" ? "light" : ""}`} onClick={() => setSound(!sound)}>
-        {sound ? "On" : "Off"} <i />
-      </button>
-    </>
-  );
-}
-
-function Intro({ done }) {
-  return (
-    <div className={`intro ${done ? "intro--done" : ""}`}>
-      <div className="brand"><Mark /><span>IMMERSIVE GARDEN</span></div>
-    </div>
-  );
-}
 
 export function Relief({ progress, interactive = true }) {
   const host = useRef(null);
@@ -115,7 +73,7 @@ export function Relief({ progress, interactive = true }) {
         tNoise: { value: flowNoise },
         uTime: { value: 0 },
         uAspect: { value: el.clientWidth / el.clientHeight },
-        uFalloff: { value: 0.095 },
+        uFalloff: { value: 0.19 },
         uAlpha: { value: 1 },
         uDissipation: { value: 0.953 },
         uDeltaMult: { value: 1 },
@@ -244,9 +202,11 @@ export function Relief({ progress, interactive = true }) {
         float plasterValue = texture2D(tPlaster, vWorld.xy / 10.0).g;
         vec2 screenUv = gl_FragCoord.xy / uResolution;
         float gradient = mix(1.0, 0.5, length(screenUv - vec2(0.0, 0.8)));
-        vec3 color = vec3(o) * plasterValue;
-        color += gradient * 0.12;
-        color = color * 0.6 + 0.4;
+        vec3 stone = vec3(0.78, 0.76, 0.70);
+        vec3 warmShadow = vec3(0.18, 0.17, 0.15);
+        vec3 color = stone * o * plasterValue;
+        color += gradient * stone * 0.12;
+        color = color * 0.82 + warmShadow * 0.32;
         gl_FragColor = vec4(color, 1.0);
       }
     `;
@@ -268,9 +228,11 @@ export function Relief({ progress, interactive = true }) {
         void main() {
           float plasterValue = texture2D(tPlaster, vUv).g;
           float gradient = mix(1.0, 0.5, length(vUv - vec2(0.0, 0.8)));
-          vec3 color = vec3(0.54504) * plasterValue;
-          color += gradient * 0.12;
-          color = color * 0.6 + 0.4;
+          vec3 stone = vec3(0.78, 0.76, 0.70);
+          vec3 warmShadow = vec3(0.18, 0.17, 0.15);
+          vec3 color = stone * 0.54504 * plasterValue;
+          color += gradient * stone * 0.12;
+          color = color * 0.82 + warmShadow * 0.32;
           gl_FragColor = vec4(color, 1.0);
         }
       `,
@@ -291,11 +253,11 @@ export function Relief({ progress, interactive = true }) {
         gltf.scene.traverse((child) => {
           if (!child.isMesh) return;
           child.geometry?.dispose();
-          const sourceMaterials = Array.isArray(child.material) ? child.material : [child.material];
-          sourceMaterials.forEach((sourceMaterial) => {
-            sourceMaterial?.map?.dispose();
-            sourceMaterial?.emissiveMap?.dispose();
-            sourceMaterial?.dispose();
+          const assetMaterials = Array.isArray(child.material) ? child.material : [child.material];
+          assetMaterials.forEach((assetMaterial) => {
+            assetMaterial?.map?.dispose();
+            assetMaterial?.emissiveMap?.dispose();
+            assetMaterial?.dispose();
           });
         });
         return;
@@ -303,21 +265,21 @@ export function Relief({ progress, interactive = true }) {
 
       model = new THREE.Group();
       const rows = [];
-      gltf.scene.children.forEach((sourceMesh) => {
-        if (!sourceMesh.geometry) return;
-        const child = new THREE.Mesh(sourceMesh.geometry);
-        child.position.copy(sourceMesh.position);
-        child.scale.copy(sourceMesh.scale);
-        const row = Math.round(sourceMesh.position.y);
+      gltf.scene.children.forEach((assetMesh) => {
+        if (!assetMesh.geometry) return;
+        const child = new THREE.Mesh(assetMesh.geometry);
+        child.position.copy(assetMesh.position);
+        child.scale.copy(assetMesh.scale);
+        const row = Math.round(assetMesh.position.y);
         if (!rows.includes(row)) rows.push(row);
         child.renderOrder = rows.indexOf(row);
-        const sourceMaterial = sourceMesh.material;
-        if (sourceMaterial.map) bakeTextures.add(sourceMaterial.map);
-        if (sourceMaterial.emissiveMap) bakeTextures.add(sourceMaterial.emissiveMap);
+        const assetMaterial = assetMesh.material;
+        if (assetMaterial.map) bakeTextures.add(assetMaterial.map);
+        if (assetMaterial.emissiveMap) bakeTextures.add(assetMaterial.emissiveMap);
         const material = new THREE.ShaderMaterial({
           uniforms: {
-            tBake1: { value: sourceMaterial.map },
-            tBake2: { value: sourceMaterial.emissiveMap },
+            tBake1: { value: assetMaterial.map },
+            tBake2: { value: assetMaterial.emissiveMap },
             tPlaster: { value: plaster },
             tFlow: { value: flowRead.texture },
             uResolution: { value: new THREE.Vector2(el.clientWidth, el.clientHeight) },
@@ -329,7 +291,7 @@ export function Relief({ progress, interactive = true }) {
         child.material = material;
         materials.push(material);
         model.add(child);
-        sourceMaterial.dispose();
+        assetMaterial.dispose();
       });
       scene.add(model);
       el.classList.add("relief--loaded");
@@ -401,11 +363,10 @@ export function Relief({ progress, interactive = true }) {
       const now = performance.now();
       const deltaMult = Math.min(now - previousTime, 32) / 16;
       previousTime = now;
-      pointer.lerp(pointerTarget, 0.72);
+      pointer.lerp(pointerTarget, 0.4);
       flowMouse.set(pointer.x * 0.5 + 0.5, pointer.y * 0.5 + 0.5);
       const frameVelocity = flowMouse.clone().sub(previousFlowMouse);
-      if (frameVelocity.length() > 0.035) frameVelocity.setLength(0.035);
-      flowVelocity.lerp(frameVelocity, frameVelocity.length() ? 0.24 : 0.1);
+      flowVelocity.lerp(frameVelocity, frameVelocity.length() ? 0.1 : 0.04);
       previousFlowMouse.copy(flowMouse);
       flowMaterial.uniforms.uMouse.value.set(
         hasPointer ? flowMouse.x : -1,
@@ -442,7 +403,7 @@ export function Relief({ progress, interactive = true }) {
 
       if (model) {
         const phase = progressRef.current;
-        // Match the source: scrolling down lifts the relief grid, scrolling up reverses it.
+        // Three.js +Y points upward in world space, which appears downward for this relief setup.
         const targetY = phase * 3.1234 * 0.285;
         model.position.y += (targetY - model.position.y) * 0.035;
       }
@@ -480,142 +441,4 @@ export function Relief({ progress, interactive = true }) {
   }, [interactive]);
 
   return <div ref={host} className="relief" aria-hidden="true" />;
-}
-
-function Home({ setPage, progress, scrollPosition }) {
-  const featured = projects.slice(0, 6);
-  const stageProgress = Math.min(scrollPosition / (innerHeight * 1.25), 1);
-
-  return (
-    <main className="home">
-      <div className="home-stage" style={{ "--stage-progress": stageProgress }}>
-        <Relief progress={stageProgress} />
-        <div className="hero-row" aria-hidden={stageProgress > 0.24}>
-          <div className="brand"><Mark /><span>IMMERSIVE GARDEN</span></div>
-          <h1>Innovative digital experiences studio</h1>
-          <span className="scroll-cue">Scroll down</span>
-        </div>
-        <section className="manifesto">
-          <h2>Transcend anything seen or<br />felt before by crafting<br />unparalleled experiences for<br />ambitious brands.</h2>
-        </section>
-      </div>
-
-      <div className="stage-scroll" aria-hidden="true" />
-
-      <section className="approach section home-content">
-        <span>Our approach</span>
-        <h2>A global leader in groundbreaking digital<br />design and strategy, we help<br />forward-thinking clients achieve impact<br />and growth.</h2>
-      </section>
-
-      <section className="work">
-        {featured.map((project, index) => (
-          <article className={`project project--${index % 3}`} key={project[0]}>
-            <div className="project-media"><img src={project[3]} alt="" /></div>
-            <div className="project-copy">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <div><h3>{project[0]}</h3><small>{project[1]}</small></div>
-              <p>{project[2]}</p>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="outro section">
-        <p>We make digital experiences<br />worth remembering.</p>
-        <button onClick={() => setPage("projects")}>See all projects <span>(51)</span></button>
-      </section>
-      <div className="progress" style={{ transform: `scaleX(${Math.min(stageProgress / 0.7, 1)})` }} />
-    </main>
-  );
-}
-
-function Projects({ setPage }) {
-  return (
-    <main className="projects-page">
-      <header>
-        <button className="brand" onClick={() => setPage("home")}><Mark /><span>IMMERSIVE GARDEN</span></button>
-        <h1>Projects</h1>
-        <button onClick={() => setPage("home")}>Close</button>
-      </header>
-      <div className="project-grid">
-        {projects.map((project, index) => (
-          <article key={project[0]}>
-            <div className="grid-image"><img src={project[3]} alt="" /></div>
-            <div><span>{String(index + 1).padStart(2, "0")}</span><h2>{project[0]}</h2><small>{project[1]}</small></div>
-          </article>
-        ))}
-      </div>
-    </main>
-  );
-}
-
-function Studio({ setPage }) {
-  return (
-    <main className="studio">
-      <header><button className="brand light" onClick={() => setPage("home")}><Mark light /><span>IMMERSIVE GARDEN</span></button></header>
-      <section className="studio-hero">
-        <p>Paris · Dubai · Worldwide</p>
-        <h1>We shape new<br />digital worlds.</h1>
-      </section>
-      <section className="studio-copy">
-        <p>Immersive Garden is an award-winning digital production studio. We combine strategy, design, technology and storytelling to create experiences that move people and ambitious brands forward.</p>
-        <div>
-          <span>Expertise</span>
-          <ul><li>Strategy & Art Direction</li><li>Creative Development</li><li>3D & Interactive Design</li><li>Digital Experiences</li></ul>
-        </div>
-      </section>
-      <footer><span>Let's create something memorable.</span><a href="mailto:hello@immersive-g.com">hello@immersive-g.com</a></footer>
-    </main>
-  );
-}
-
-export function App() {
-  const [page, setPage] = useState("home");
-  const [sound, setSound] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const cursor = useRef(null);
-  const isTouch = useMemo(() => "ontouchstart" in window, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIntroDone(true), 1300);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setScrollPosition(0);
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      setProgress(max ? scrollY / max : 0);
-      setScrollPosition(scrollY);
-    };
-    const onMove = (event) => {
-      if (cursor.current) cursor.current.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("mousemove", onMove);
-    return () => {
-      removeEventListener("scroll", onScroll);
-      removeEventListener("mousemove", onMove);
-    };
-  }, [page]);
-
-  return (
-    <div className={`app page-${page}`}>
-      <Intro done={introDone} />
-      <FixedUi page={page} setPage={setPage} sound={sound} setSound={setSound} />
-      <div className="page-transition" key={page}>
-        {page === "home" && <Home setPage={setPage} progress={progress} scrollPosition={scrollPosition} />}
-        {page === "projects" && <Projects setPage={setPage} />}
-        {page === "studio" && <Studio setPage={setPage} />}
-      </div>
-      {!isTouch && (
-        <div className="cursor" ref={cursor}>
-          {!sound && page === "home" && <span>Click to enable sound</span>}
-        </div>
-      )}
-    </div>
-  );
 }
